@@ -594,20 +594,13 @@ pre:has(> code.language-plaintext) > code {
   margin-top: 4em;
 }
 
+/* quieter close: plain teal line fret on its baseline (fret_line.svg) */
 .page-foot::before {
   content: "";
   display: block;
-  height: 10px;
-  padding: 1.5px 0;
+  height: 12px;
   margin-bottom: 1.8em;
-  background-image: url("/assets/fret.svg");
-  background-repeat: repeat-x;
-  background-position: center;
-  background-size: auto 6px;
-  background-origin: content-box;
-  background-clip: content-box;
-  border-top: 1px solid var(--secondary-accent);
-  border-bottom: 1px solid var(--secondary-accent);
+  background: url("/assets/fret_line.svg") repeat-x left center / auto 12px;
 }
 
 .page-foot .copyright {

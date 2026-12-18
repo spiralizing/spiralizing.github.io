@@ -227,7 +227,7 @@
 }
 
 /* ==================================================================
-    HEADER (title block with mono eyebrow + step-fret divider)
+    HEADER (title block with mono eyebrow + step-fret/double-spiral divider)
 ================================================================== */
 .header {
   margin: 0 auto;
@@ -267,22 +267,19 @@
   max-width: 42ch;
 }
 
-/* step-fret divider (teal tiles bracketed by pink hairlines) */
+/* step-fret divider: line frets alternating teal/pink, mirrored about a
+   central teal+pink double spiral, fading out at both ends.
+   fret_e.svg is one wide composition centred on the spiral, so it is
+   positioned at the centre and cropped by the element, not tiled. */
 .header::after {
   content: "";
   display: block;
-  height: 12px;
-  padding: 2px 0;
-  margin: 34px auto 0;
+  height: 23px;
+  margin: 30px auto 0;
   max-width: var(--content-width);
-  background-image: url("/assets/fret.svg");
-  background-repeat: repeat-x;
-  background-position: center;
-  background-size: auto 6px;
-  background-origin: content-box;
-  background-clip: content-box;
-  border-top: 1px solid var(--secondary-accent);
-  border-bottom: 1px solid var(--secondary-accent);
+  background: url("/assets/fret_e.svg") no-repeat center / auto 23px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
 }
 
 /* ==================================================================
