@@ -233,7 +233,8 @@
   margin: 0 auto;
   max-width: var(--content-width);
   text-align: center;
-  padding: 72px 8% 0;
+  position: relative;            /* anchors the divider (::after) */
+  padding: 72px 8% 53px;         /* bottom = 30px gap + 23px divider */
   color: var(--primary-text-color);
 }
 
@@ -273,10 +274,11 @@
    positioned at the centre and cropped by the element, not tiled. */
 .header::after {
   content: "";
-  display: block;
+  position: absolute;            /* spans the header's full border box,  */
+  left: 0;                       /* i.e. the same width as the content   */
+  right: 0;                      /* card, ignoring the 8% side padding,  */
+  bottom: 0;                     /* so the fade ends at the card's edges */
   height: 23px;
-  margin: 30px auto 0;
-  max-width: var(--content-width);
   background: url("/assets/fret_e.svg") no-repeat center / auto 23px;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
           mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
@@ -328,7 +330,7 @@
 
 @media (max-width: 480px) {
   .header {
-    padding: 84px 6% 0;
+    padding: 84px 6% 53px;
   }
 }
 
